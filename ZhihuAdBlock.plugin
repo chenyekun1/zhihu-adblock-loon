@@ -1,0 +1,48 @@
+#!name=知乎去广告 · Zheye Plus
+#!desc=过滤回答底部广告，整合 Zheye 规则并处理知乎 HTTPDNS。
+#!author=chenyekun1, blackmatrix7
+#!homepage=https://github.com/chenyekun1/zhihu-adblock-loon
+# Adapted from blackmatrix7/ios_rule_script/script/zheye/zheye.snippet (GPL-2.0).
+# Converted to Loon and extended with answer filtering and DNS handling.
+
+[Rewrite]
+^https?:\/\/118\.89\.204\.198 reject-dict
+^https?:\/\/103\.41\.167\.237 reject-dict
+^https?:\/\/api\.zhihu\.com\/commercial_api reject-dict
+^https?:\/\/api\.zhihu\.com\/commercial_api\/answer\/\d+\/bottom-v2 reject-dict
+^https?:\/\/api\.zhihu\.com\/message-push\/event reject-dict
+^https?:\/\/api\.zhihu\.com\/guide_center\/strategy reject-dict
+^https?:\/\/api\.zhihu\.com\/bazaar\/float_window reject-dict
+^https?:\/\/api\.zhihu\.com\/metrics\/report reject-dict
+^https?:\/\/api\.zhihu\.com\/settings\/new\/notification reject-dict
+^https?:\/\/api\.zhihu\.com\/bazaar\/vip_tab\/header reject-dict
+^https?:\/\/api\.zhihu\.com\/(notifications\/v\d\/count) reject-dict
+^https?:\/\/api\.zhihu\.com\/root\/window reject-dict
+^https?:\/\/api\.zhihu\.com\/me\/guides reject-dict
+^https?:\/\/api\.zhihu\.com\/moments\/recent reject-dict
+^https?:\/\/api\.zhihu\.com\/api\/v4\/ecom_data\/config reject-dict
+^https?:\/\/api\.zhihu\.com\/feed\/render\/revisit\/tag_config reject-dict
+^https?:\/\/api\.zhihu\.com\/content-distribution-core\/sections\/ reject-dict
+
+[Script]
+http-response ^http:\/\/182\.61\.194\.7\/v2\/resolv(?:\?|$) script-path=https://raw.githubusercontent.com/chenyekun1/zhihu-adblock-loon/main/zhihu_answer_dns.js, requires-body=true, timeout=5, tag=ZhihuAnswerDNS
+http-response ^https:\/\/www\.zhihu\.com\/api\/v4\/answers\/[0-9]+\/recommendations(?:[/?]|$) script-path=https://raw.githubusercontent.com/chenyekun1/zhihu-adblock-loon/main/zhihu_answer_bottom.js, requires-body=true, timeout=5, tag=ZhihuAnswerBottom
+http-response ^https?:\/\/api\.zhihu\.com\/people\/ script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye1
+http-request ^https?:\/\/api\.zhihu\.com\/feed-root\/block script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye2
+http-response ^https?:\/\/api\.zhihu\.com\/root\/tab\/v2 script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye3
+http-response ^https:\/\/(api|web-render)\.zhihu\.com\/topstory\/recommend script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye4
+http-response ^https:\/\/api\.zhihu\.com\/questions\/\d+\/feeds? script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye5
+http-response ^https?:\/\/api\.zhihu\.com\/next-render script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye6
+http-response ^https?:\/\/api\.zhihu\.com\/notifications\/v3\/(message|timeline\/entry\/system_message) script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye7
+http-response ^https?:\/\/api\.zhihu\.com\/(comment_v5\/)?(answers|comments?|articles|pins)\/\d+\/(root_|child_)?comments? script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye8
+http-response ^https:\/\/(page-info|api)\.zhihu\.com\/answers\/v2\/\d+ script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye9
+http-response ^https:\/\/api\.zhihu\.com\/articles\/v\d\/\d+ script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye10
+http-response ^https?:\/\/api\.zhihu\.com\/moments_v3\? script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye11
+http-response ^https?:\/\/api\.zhihu\.com\/topstory\/hot-lists(\?|\/) script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye12
+http-response ^https?:\/\/api\.zhihu\.com\/search\/preset_words\? script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye13
+http-response ^https?:\/\/api\.zhihu\.com\/search\/recommend_query script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye14
+http-response ^https:\/\/api\.zhihu\.com\/settings\/blocked_users script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye15
+http-response ^https?:\/\/www\.zhihu\.com\/api\/v4\/comment_v5\/answers\/\d+\/abstract_comment\? script-path=https://gist.githubusercontent.com/blackmatrix7/f5f780d0f56b319b6ad9848fd080bb18/raw/zheye.min.js, requires-body=true, timeout=10, tag=Zheye16
+
+[MITM]
+hostname = 118.89.204.198,103.41.167.237,www.zhihu.com,api.zhihu.com,zhuanlan.zhihu.com,m-cloud.zhihu.com,page-info.zhihu.com,web-render.zhihu.com
